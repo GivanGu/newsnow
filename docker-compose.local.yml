@@ -1,18 +1,21 @@
-version: '3'
-
 services:
   newsnow:
     build: .
+    container_name: newsnow
+    restart: unless-stopped
     ports:
       - '4444:4444'
     volumes:
       - newsnow_data:/usr/app/.data
     environment:
-      - G_CLIENT_ID=
-      - G_CLIENT_SECRET=
-      - JWT_SECRET=
-      - INIT_TABLE=true
-      - ENABLE_CACHE=true
+      - HOST=0.0.0.0
+      - PORT=4444
+      - NODE_ENV=production
+      - G_CLIENT_ID=${G_CLIENT_ID:-}
+      - G_CLIENT_SECRET=${G_CLIENT_SECRET:-}
+      - JWT_SECRET=${JWT_SECRET:-}
+      - INIT_TABLE=${INIT_TABLE:-true}
+      - ENABLE_CACHE=${ENABLE_CACHE:-true}
 
 volumes:
   newsnow_data:
